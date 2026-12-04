@@ -37,8 +37,8 @@
             <div class="rs-num font-serif">03</div>
             <h3 class="font-serif">拍照紀錄並協助公民回報</h3>
             <p>
-              拍下鳥隻與周邊玻璃環境（含粉拓印或羽毛痕跡），至 Facebook 搜尋並上傳至
-              <a href="https://www.facebook.com/search/groups/?q=%E9%87%8E%E9%B3%A5%E6%92%9E%E7%8E%BB%E7%92%83%E5%9B%9E%E5%A0%B1" target="_blank" rel="noopener" class="rescue-link">「野鳥撞玻璃回報」社團</a>，
+              拍下鳥隻與周邊玻璃環境（含粉拓印或羽毛痕跡），上傳至
+              <a href="https://www.facebook.com/groups/birdwindowcollision/?locale=zh_TW" target="_blank" rel="noopener" class="rescue-link">「野鳥撞玻璃回報」FB 社團</a>，
               讓每一次紀錄都成為推動建築改善的關鍵證據。
             </p>
           </div>

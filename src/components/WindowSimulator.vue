@@ -251,10 +251,11 @@ const currentModeObj = computed(() => modes.find((m) => m.id === activeMode.valu
   transition: opacity 0.35s ease;
 }
 
-/* 貼在內側：位於反光層下方，極度微弱 */
+/* 貼在內側：隱約透出在反光下，看得出有貼但霧糊不明顯 */
 .dots-inside {
-  opacity: 0.28;
-  filter: blur(0.6px);
+  z-index: 2;
+  opacity: 0.34;
+  filter: blur(0.9px);
 }
 
 /* 貼在外側：位於反光層上方，非常清晰 */

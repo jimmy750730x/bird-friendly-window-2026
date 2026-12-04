@@ -27,8 +27,8 @@
         <p class="hero-desc">
           對野鳥而言，透明或映出藍天樹影的玻璃是一道看不見的隱形高牆。
           2026 年，<strong>農業部林業及自然保育署</strong>與<strong>社團法人台北市野鳥學會</strong>共同發起「百家貼貼」計畫，
-          號召全台從偏鄉校園到國家級博物館的 <strong>{{ summary.totalApplications }} 處場域</strong>響應，
-          並陸續張貼符合國際防撞準則的 5×5 公分白色圓點，為城市野鳥留下一扇看得見的窗。
+          號召全台從偏鄉校園到故宮的 <strong>{{ summary.totalApplications }} 處場域</strong>響應，
+          並陸續張貼符合防撞原則的 5×5 公分白色圓點，為城市野鳥留下一扇看得見的窗。
         </p>
 
         <div class="hero-actions">
@@ -96,7 +96,7 @@
             <div class="urgency-num font-serif tabular-nums">{{ summary.hadCollisionPct }}%</div>
             <div class="urgency-text">
               <strong>每 10 處響應場域，就有 9 處曾發生窗殺。</strong>
-              在 90 處通過審核的場域中，有 <strong>{{ summary.hadCollisionCount }} 處</strong>曾親眼目擊野鳥撞窗、撿拾傷亡個體，或在玻璃上發現清晰的羽毛與粉拓印。
+              在 90 處通過審核的場域中，有 <strong>{{ summary.hadCollisionCount }} 處</strong>曾親眼目擊野鳥撞窗、撿拾傷亡個體，或在玻璃上發現清晰的羽毛或撞擊留下的粉狀印痕。
             </div>
           </div>
 

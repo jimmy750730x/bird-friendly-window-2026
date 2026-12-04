@@ -19,7 +19,7 @@
             <h3 class="font-serif">紙箱靜置、勿餵食與頻繁查看</h3>
             <p>
               將昏厥或受傷的野鳥輕放入鋪有衛生紙、具透氣孔的暗色紙箱，<strong>置於安靜陰涼處</strong>靜置觀察 15–30 分鐘。
-              <strong>切勿頻繁開箱查看，也不可強行灌水或餵食</strong>，以免造成驚嚇或嗆傷。
+              <strong>切勿頻繁開箱查看，也不可強行灌水或餵食</strong>；待野鳥恢復後，請移至遠離玻璃的開闊處野放。
             </p>
           </div>
 
@@ -29,7 +29,7 @@
             <p>
               若靜置後仍無法飛離或有明顯外傷，雙北地區可聯繫
               <a href="https://www.facebook.com/wbstwbr" target="_blank" rel="noopener" class="rescue-link">台北市野鳥學會救傷中心</a>（02-8732-8891）；
-              中南部與離島民眾可直撥全台 24 小時動物保護專線 <strong>1959</strong> 轉介在地救傷單位。
+              中南部與離島民眾可撥打 <strong>1959 動保專線</strong>，或聯繫各縣市政府動保／林業保育單位。
             </p>
           </div>
 
@@ -37,8 +37,8 @@
             <div class="rs-num font-serif">03</div>
             <h3 class="font-serif">拍照紀錄並協助公民回報</h3>
             <p>
-              拍下鳥隻與周邊玻璃環境（含粉拓印或羽毛痕跡），上傳至
-              <a href="https://www.facebook.com/groups/birdwindowcollision/?locale=zh_TW" target="_blank" rel="noopener" class="rescue-link">「野鳥撞玻璃回報」FB 社團</a>，
+              拍下鳥隻與周邊玻璃環境（含羽毛或撞擊留下的粉狀印痕），上傳至
+              <a href="https://www.facebook.com/groups/birdwindowcollision/" target="_blank" rel="noopener" class="rescue-link">「野鳥撞玻璃回報」FB 社團</a>，
               讓每一次紀錄都成為推動建築改善的關鍵證據。
             </p>
           </div>

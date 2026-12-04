@@ -68,11 +68,11 @@
             <p class="explain-body">{{ currentModeObj.desc }}</p>
 
             <div class="golden-rule-box">
-              <div class="rule-title">國際防鳥撞 5×5 cm 設計準則</div>
+              <div class="rule-title">防鳥撞 5×5 cm 設計原則（參考美國鳥類保育協會 ABC 建議）</div>
               <ul class="rule-list">
                 <li><strong>間距 5×5 公分（2"×2"）</strong>：空隙小到鳥類判斷「鑽不過去」，因而主動閃避。</li>
-                <li><strong>圓點直徑 ≥ 6 mm</strong>：確保飛行高速下依然清晰可辨。</li>
-                <li><strong>優先貼於「玻璃外側」</strong>：直接打破表層反光，依據國際防鳥撞準則（American Bird Conservancy）可預防 <strong>90% 以上</strong>窗殺事件。</li>
+                <li><strong>圓點直徑 ≥ 6 mm（1/4"）</strong>：確保飛行高速下依然清晰可辨。</li>
+                <li><strong>優先貼於「玻璃外側」</strong>：直接打破表層反光，可大幅降低野鳥撞窗風險（實驗顯示高密度外側點陣可達九成以上避讓效果）。</li>
               </ul>
             </div>
           </div>

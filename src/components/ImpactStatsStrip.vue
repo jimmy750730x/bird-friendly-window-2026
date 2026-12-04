@@ -2,7 +2,7 @@
   <section class="stats-strip-section">
     <div class="editorial-container">
       <div class="stats-header">
-        <span class="stats-eyebrow">2026 行動成果總覽 · 經稽核去重之有效響應數據</span>
+        <span class="stats-eyebrow">2026 行動成果總覽 · 已排除重複申請之有效數據</span>
       </div>
 
       <div class="stats-grid">

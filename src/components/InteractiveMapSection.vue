@@ -14,7 +14,7 @@
 
       <!-- 1. 精選指標地標快速飛往膠囊 -->
       <div class="landmark-bar">
-        <span class="bar-label">精選指標地標飛往：</span>
+        <span class="bar-label">快速前往代表場域：</span>
         <div class="landmark-scroll no-scrollbar">
           <button
             v-for="lm in featuredLandmarks"

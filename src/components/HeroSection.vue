@@ -1,11 +1,14 @@
 <template>
-  <section id="top" class="hero-section">
-    <!-- 柔和攝影氛圍背景（麻雀與柔焦灰綠散景） -->
+  <section id="top" :class="['hero-section', { 'is-illustrated': theme === 'illustrated' }]">
+    <!-- 第一版：柔和攝影氛圍背景（麻雀與柔焦灰綠散景） -->
     <div
+      v-if="theme !== 'illustrated'"
       class="hero-photo-bg"
       :style="{ backgroundImage: `url(${assetPath('images/photos/bg-sparrow-bokeh.webp')})` }"
       aria-hidden="true"
     ></div>
+    <!-- 第二版：水彩天空柔和渲染背景 -->
+    <div v-else class="hero-watercolor-wash" aria-hidden="true"></div>
     <div class="dot-corner dot-grid-decor" aria-hidden="true"></div>
 
     <div class="editorial-container hero-grid">
@@ -46,10 +49,18 @@
         </div>
       </div>
 
-      <!-- 右欄：玻璃樹影 × 5×5cm 防撞點 × 手繪台灣野鳥插畫 -->
+      <!-- 右欄：第一版為攝影窗景＋手繪鳥；第二版為水彩手繪窗景插畫 -->
       <div class="hero-visual">
         <figure class="visual-figure">
-          <div class="window-frame">
+          <div v-if="theme === 'illustrated'" class="illustrated-frame">
+            <img
+              :src="assetPath('images/illustrated-hero.webp')"
+              alt="手繪水彩窗景與台灣都會野鳥安全飛過 5×5cm 防撞點"
+              class="illustrated-hero-img"
+            />
+          </div>
+
+          <div v-else class="window-frame">
             <div class="window-glass">
               <!-- 真實攝影：陽光樹葉與金背鳩（模擬窗戶映出的真實自然景致） -->
               <div
@@ -76,7 +87,9 @@
               class="hero-bird-barbet"
             />
           </div>
-          <figcaption class="window-caption">5×5 cm 外側防撞點陣｜大幅降低撞窗風險</figcaption>
+          <figcaption :class="['window-caption', { 'centered-cap': theme === 'illustrated' }]">
+            5×5 cm 外側防撞點陣｜大幅降低撞窗風險
+          </figcaption>
         </figure>
       </div>
     </div>
@@ -129,6 +142,10 @@ defineProps({
     type: Object,
     required: true,
   },
+  theme: {
+    type: String,
+    default: 'editorial',
+  },
 });
 </script>
 
@@ -150,6 +167,35 @@ defineProps({
   filter: saturate(0.75);
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+}
+
+.hero-watercolor-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(139, 176, 184, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 14% 72%, rgba(123, 158, 117, 0.14) 0%, transparent 46%);
+  pointer-events: none;
+}
+
+.illustrated-frame {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background-color: #FAF6EE;
+  box-shadow: 0 14px 36px rgba(43, 76, 59, 0.1);
+}
+
+.illustrated-hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.window-caption.centered-cap {
+  padding-left: 0;
+  text-align: center;
 }
 
 .hero-grid,

@@ -2,23 +2,39 @@
   <section class="stats-strip-section">
     <div class="editorial-container">
       <div class="stats-header">
+        <div v-if="theme === 'illustrated'" class="botanical-divider" aria-hidden="true">
+          <span class="div-line"></span>
+          <svg class="leaf-svg" viewBox="0 0 120 20" fill="none">
+            <path d="M10 10C30 10 45 4 60 10C75 16 90 10 110 10" stroke="#7B9E75" stroke-width="1.2" />
+            <ellipse cx="42" cy="7" rx="7" ry="3.2" transform="rotate(-18 42 7)" fill="#7B9E75" fill-opacity="0.55" />
+            <ellipse cx="60" cy="10" rx="5.5" ry="3" fill="#C98556" fill-opacity="0.65" />
+            <ellipse cx="78" cy="13" rx="7" ry="3.2" transform="rotate(18 78 13)" fill="#7B9E75" fill-opacity="0.55" />
+          </svg>
+          <span class="div-line"></span>
+        </div>
         <span class="stats-eyebrow">2026 行動成果總覽 · 已排除重複申請之有效數據</span>
       </div>
 
       <div class="stats-grid">
         <div class="stat-cell">
+          <img v-if="theme === 'illustrated'" :src="assetPath('images/bird-barbet.png')" alt="" class="stat-bird-icon" />
           <div class="stat-num font-serif tabular-nums">{{ summary.totalApplications }}</div>
           <div class="stat-unit">處響應場域</div>
           <div class="stat-note">從校園到國家級地標</div>
         </div>
 
         <div class="stat-cell">
+          <svg v-if="theme === 'illustrated'" class="stat-feather-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M10 38C18 30 30 18 39 9C39 18 33 28 24 34C19 37 14 38 10 38Z" fill="#8BB0B8" fill-opacity="0.45" stroke="#2B4C3B" stroke-width="1.5" />
+            <path d="M8 40L37 11" stroke="#2B4C3B" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
           <div class="stat-num font-serif tabular-nums">{{ summary.totalSheets }}</div>
           <div class="stat-unit">片友善窗貼</div>
           <div class="stat-note">每片 60×120 cm 靜電貼</div>
         </div>
 
         <div class="stat-cell">
+          <img v-if="theme === 'illustrated'" :src="assetPath('images/bird-dove.png')" alt="" class="stat-bird-icon wide" />
           <div class="stat-num font-serif tabular-nums">
             {{ summary.totalAreaSqm }}<span class="unit-sup">m²</span>
           </div>
@@ -27,6 +43,7 @@
         </div>
 
         <div class="stat-cell">
+          <img v-if="theme === 'illustrated'" :src="assetPath('images/bird-magpie.png')" alt="" class="stat-bird-icon" />
           <div class="stat-num font-serif tabular-nums">{{ summary.totalRegions }}</div>
           <div class="stat-unit">縣市涵蓋（含金馬）</div>
           <div class="stat-note">從本島都會延伸至花東與金馬離島</div>
@@ -89,10 +106,16 @@
 </template>
 
 <script setup>
+import { assetPath } from '../services/dataService';
+
 const props = defineProps({
   summary: {
     type: Object,
     required: true,
+  },
+  theme: {
+    type: String,
+    default: 'editorial',
   },
 });
 
@@ -110,6 +133,46 @@ const pct = (val) => {
 .stats-header {
   text-align: center;
   margin-bottom: 20px;
+}
+
+.botanical-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.div-line {
+  flex: 1;
+  max-width: 180px;
+  height: 1px;
+  background-color: var(--hairline-strong);
+}
+
+.leaf-svg {
+  width: 110px;
+  height: 20px;
+}
+
+.stat-bird-icon {
+  height: 44px;
+  width: auto;
+  margin: 0 auto 10px;
+  object-fit: contain;
+}
+
+.stat-bird-icon.wide {
+  height: 38px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.stat-feather-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 12px;
+  display: block;
 }
 
 .stats-eyebrow {

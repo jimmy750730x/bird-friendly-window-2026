@@ -4,10 +4,10 @@
 
     <main v-if="windowData">
       <!-- 【起】首屏與真實窗殺現場 -->
-      <HeroSection :summary="windowData.summary" />
+      <HeroSection :summary="windowData.summary" :theme="theme" />
 
       <!-- 雜誌極細線成果大數據條 -->
-      <ImpactStatsStrip :summary="windowData.summary" />
+      <ImpactStatsStrip :summary="windowData.summary" :theme="theme" />
 
       <!-- 【承】貼內側 vs 貼外側反光透視模擬 -->
       <WindowSimulator :summary="windowData.summary" />
@@ -20,16 +20,17 @@
         :records="windowData.records"
         :featured-landmarks="windowData.featuredLandmarks"
         :summary="windowData.summary"
+        :theme="theme"
       />
 
-      <!-- 【轉】Before / After 改造實景預告（敬請期待） -->
+      <!-- 【轉】Before / After 改造實景預告 -->
       <BeforeAfterPreview />
 
       <!-- 【合】居家 DIY 5x5cm 窗貼估算器與施工 5 步驟 -->
       <DiyCalculatorSection />
 
-      <!-- 【合】鳥撞急救 3 步驟與共同主辦頁尾 -->
-      <RescueAndFooter />
+      <!-- 【合】鳥撞急救 3 步驟與共同主辦頁尾（含角落第二版切換連結） -->
+      <RescueAndFooter :theme="theme" @toggle-theme="toggleTheme" />
     </main>
 
     <div v-else-if="loadError" class="state-box">
@@ -44,7 +45,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, watch, onMounted } from 'vue';
 import { fetchWindowData } from './services/dataService';
 import EditorialNav from './components/EditorialNav.vue';
 import HeroSection from './components/HeroSection.vue';
@@ -58,6 +59,33 @@ import RescueAndFooter from './components/RescueAndFooter.vue';
 
 const windowData = ref(null);
 const loadError = ref('');
+
+// 讀取網址參數 ?style=illustrated（預設第一版 editorial）
+const getInitialTheme = () => {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('style') === 'illustrated' ? 'illustrated' : 'editorial';
+};
+
+const theme = ref(getInitialTheme());
+
+const applyBodyClass = (val) => {
+  document.body.classList.toggle('theme-illustrated', val === 'illustrated');
+};
+
+const toggleTheme = () => {
+  const next = theme.value === 'illustrated' ? 'editorial' : 'illustrated';
+  theme.value = next;
+  const url = new URL(window.location.href);
+  if (next === 'illustrated') {
+    url.searchParams.set('style', 'illustrated');
+  } else {
+    url.searchParams.delete('style');
+  }
+  window.history.replaceState({}, '', url.toString());
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+watch(theme, applyBodyClass, { immediate: true });
 
 onMounted(async () => {
   try {

@@ -166,6 +166,7 @@ const props = defineProps({
   records: { type: Array, required: true },
   featuredLandmarks: { type: Array, required: true },
   summary: { type: Object, required: true },
+  theme: { type: String, default: 'editorial' },
 });
 
 const mapContainer = ref(null);
@@ -216,6 +217,20 @@ const EDITORIAL_MAP_STYLE = [
   { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#D3E2CD' }] },
   { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#FFFFFF' }] },
   { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#E8DFCF' }] },
+  { featureType: 'poi.business', stylers: [{ visibility: 'off' }] },
+  { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+];
+
+// 第二版：自然插畫風繪本色系 Google Maps 配色（柔和鼠尾草綠陸地＋淡藍海洋）
+const ILLUSTRATED_MAP_STYLE = [
+  { elementType: 'geometry', stylers: [{ color: '#DDE5D4' }] },
+  { elementType: 'labels.text.fill', stylers: [{ color: '#3B5445' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#FAF6EE' }] },
+  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#B7D0D6' }] },
+  { featureType: 'landscape.natural', elementType: 'geometry', stylers: [{ color: '#C6D6BC' }] },
+  { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#B5CAA7' }] },
+  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#FAF6EE' }] },
+  { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#E8D9BE' }] },
   { featureType: 'poi.business', stylers: [{ visibility: 'off' }] },
   { featureType: 'transit', stylers: [{ visibility: 'off' }] },
 ];
@@ -480,7 +495,7 @@ const initGoogleMap = async () => {
     map = new Map(mapContainer.value, {
       center: { lat: 23.9, lng: 120.7 },
       zoom: window.innerWidth < 768 ? 7 : 8,
-      styles: EDITORIAL_MAP_STYLE,
+      styles: props.theme === 'illustrated' ? ILLUSTRATED_MAP_STYLE : EDITORIAL_MAP_STYLE,
       gestureHandling: 'cooperative', // 手機單指滑動頁面、雙指操作地圖，不卡死！
       mapTypeControl: false,
       streetViewControl: false,
@@ -492,6 +507,17 @@ const initGoogleMap = async () => {
     console.error('Google Maps init error:', err);
   }
 };
+
+watch(
+  () => props.theme,
+  (newTheme) => {
+    if (map) {
+      map.setOptions({
+        styles: newTheme === 'illustrated' ? ILLUSTRATED_MAP_STYLE : EDITORIAL_MAP_STYLE,
+      });
+    }
+  }
+);
 
 watch(selectedCategory, () => {
   renderLayers();

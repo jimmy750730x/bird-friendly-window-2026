@@ -77,7 +77,13 @@
 
         <div class="footer-bottom">
           <span>© 2026 百家貼貼 — 友善窗戶改造公民行動計畫｜農業部林業及自然保育署 × 社團法人台北市野鳥學會</span>
-          <span>民間住宅資料皆已去識別化；照片僅展示同意公開之場域</span>
+          <div class="footer-bottom-right">
+            <span>民間住宅資料皆已去識別化；照片僅展示同意公開之場域</span>
+            <button type="button" class="theme-switch-link" @click="$emit('toggle-theme')">
+              <template v-if="theme === 'illustrated'">📷 切回攝影雜誌風（預設版）</template>
+              <template v-else>🎨 預覽自然插畫風（第二版）</template>
+            </button>
+          </div>
         </div>
       </div>
     </footer>
@@ -86,6 +92,15 @@
 
 <script setup>
 import { assetPath } from '../services/dataService';
+
+defineProps({
+  theme: {
+    type: String,
+    default: 'editorial',
+  },
+});
+
+defineEmits(['toggle-theme']);
 </script>
 
 <style scoped>
@@ -239,6 +254,29 @@ import { assetPath } from '../services/dataService';
   padding-top: 22px;
   font-size: 0.78rem;
   color: rgba(247, 245, 240, 0.62);
+}
+
+.footer-bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.theme-switch-link {
+  background: rgba(247, 245, 240, 0.1);
+  border: 1px solid rgba(247, 245, 240, 0.28);
+  color: #F7F5F0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.theme-switch-link:hover {
+  background: rgba(247, 245, 240, 0.2);
+  border-color: rgba(247, 245, 240, 0.55);
 }
 
 @media (max-width: 820px) {

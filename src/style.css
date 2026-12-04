@@ -19,6 +19,48 @@
   --max-width: 1160px;
 }
 
+/* 第二版：自然插畫風（生態圖鑑 × 編輯雜誌）主題變數 */
+body.theme-illustrated {
+  --bg-paper: #FAF6EE;
+  --bg-paper-alt: #F2ECDF;
+  --bg-surface: #FFFDF8;
+  --ink-primary: #2B4C3B;
+  --ink-secondary: #4B6356;
+  --ink-muted: #7B8B80;
+  --accent-terracotta: #C98556;
+  --accent-terracotta-dark: #A6653A;
+  --accent-sky: #8BB0B8;
+  --accent-sage: #7B9E75;
+  --hairline: rgba(43, 76, 59, 0.14);
+  --hairline-strong: rgba(43, 76, 59, 0.26);
+  background-image:
+    radial-gradient(rgba(123, 158, 117, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(201, 133, 86, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+body.theme-illustrated .sim-card,
+body.theme-illustrated .quiz-card,
+body.theme-illustrated .insight-box,
+body.theme-illustrated .calc-card,
+body.theme-illustrated .steps-card,
+body.theme-illustrated .rescue-step,
+body.theme-illustrated .urgency-callout,
+body.theme-illustrated .map-frame,
+body.theme-illustrated .ba-preview-wrapper {
+  border-radius: 14px;
+}
+
+body.theme-illustrated .window-frame {
+  border-radius: 16px;
+  background-color: #EFE6D5;
+}
+
+body.theme-illustrated .editorial-footer {
+  background-color: #2B4C3B;
+}
+
 *,
 *::before,
 *::after {

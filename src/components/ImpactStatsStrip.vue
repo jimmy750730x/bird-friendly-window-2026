@@ -1,0 +1,275 @@
+<template>
+  <section class="stats-strip-section">
+    <div class="editorial-container">
+      <div class="stats-header">
+        <span class="stats-eyebrow">2026 行動成果總覽 · 經稽核去重之有效響應數據</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-cell">
+          <div class="stat-num font-serif tabular-nums">{{ summary.totalApplications }}</div>
+          <div class="stat-unit">處響應場域</div>
+          <div class="stat-note">從校園到國家級地標</div>
+        </div>
+
+        <div class="stat-cell">
+          <div class="stat-num font-serif tabular-nums">{{ summary.totalSheets }}</div>
+          <div class="stat-unit">片友善窗貼</div>
+          <div class="stat-note">每片 60×120 cm 靜電貼</div>
+        </div>
+
+        <div class="stat-cell">
+          <div class="stat-num font-serif tabular-nums">
+            {{ summary.totalAreaSqm }}<span class="unit-sup">m²</span>
+          </div>
+          <div class="stat-unit">累計防護面積</div>
+          <div class="stat-note">逾半座標準籃球場大小</div>
+        </div>
+
+        <div class="stat-cell">
+          <div class="stat-num font-serif tabular-nums">{{ summary.totalRegions }}</div>
+          <div class="stat-unit">縣市涵蓋（含金馬）</div>
+          <div class="stat-note">跨越中央山脈與台灣海峽</div>
+        </div>
+      </div>
+
+      <!-- 校園主力與雙軌擴散洞察條 -->
+      <div class="insights-row">
+        <div class="insight-box">
+          <div class="insight-head">
+            <span class="insight-title">場域光譜｜校園成為最大主力軍</span>
+            <span class="insight-highlight tabular-nums">{{ summary.schoolPct }}% 來自各級學校</span>
+          </div>
+          <div class="stacked-bar" role="img" aria-label="場域類型比例分布">
+            <div
+              class="seg seg-school"
+              :style="{ width: pct(summary.schoolCount) + '%' }"
+              :title="`各級校園 ${summary.schoolCount} 處`"
+            ></div>
+            <div
+              class="seg seg-landmark"
+              :style="{ width: pct(summary.landmarkCount) + '%' }"
+              :title="`公有與生態地標 ${summary.landmarkCount} 處`"
+            ></div>
+            <div
+              class="seg seg-residence"
+              :style="{ width: pct(summary.residenceCount) + '%' }"
+              :title="`民間住宅與社區 ${summary.residenceCount} 處`"
+            ></div>
+            <div
+              class="seg seg-commercial"
+              :style="{ width: pct(summary.commercialCount) + '%' }"
+              :title="`友善店面與辦公 ${summary.commercialCount} 處`"
+            ></div>
+          </div>
+          <div class="bar-legend">
+            <span><i class="dot school"></i>各級校園 {{ summary.schoolCount }}</span>
+            <span><i class="dot landmark"></i>公有與生態地標 {{ summary.landmarkCount }}</span>
+            <span><i class="dot residence"></i>民間住宅 {{ summary.residenceCount }}</span>
+            <span><i class="dot commercial"></i>友善店面 {{ summary.commercialCount }}</span>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <div class="insight-head">
+            <span class="insight-title">擴散動能｜公部門與民間社群並進</span>
+            <span class="insight-highlight">破圈進入教育與公共體系</span>
+          </div>
+          <div class="channel-pills">
+            <div v-for="item in summary.sourceBreakdown" :key="item.source" class="channel-item">
+              <span class="channel-name">{{ item.source }}</span>
+              <span class="channel-val tabular-nums">{{ item.count }} 筆</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script setup>
+const props = defineProps({
+  summary: {
+    type: Object,
+    required: true,
+  },
+});
+
+const pct = (val) => {
+  if (!props.summary.totalApplications) return 0;
+  return (val / props.summary.totalApplications) * 100;
+};
+</script>
+
+<style scoped>
+.stats-strip-section {
+  padding: 24px 0 64px;
+}
+
+.stats-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.stats-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.stat-cell {
+  padding: 34px 16px;
+  text-align: center;
+  border-right: 1px solid var(--hairline);
+}
+
+.stat-cell:last-child {
+  border-right: none;
+}
+
+.stat-num {
+  font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+  color: var(--ink-primary);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.unit-sup {
+  font-size: 0.48em;
+  margin-left: 3px;
+  font-weight: 500;
+}
+
+.stat-unit {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.stat-note {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.insights-row {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.insight-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  padding: 22px 24px;
+}
+
+.insight-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.insight-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.insight-highlight {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+}
+
+.stacked-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--bg-paper-alt);
+  margin-bottom: 14px;
+}
+
+.seg-school { background-color: #2B5946; }
+.seg-landmark { background-color: #C87D55; }
+.seg-residence { background-color: #7FA6B2; }
+.seg-commercial { background-color: #B4A68A; }
+
+.bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.dot.school { background-color: #2B5946; }
+.dot.landmark { background-color: #C87D55; }
+.dot.residence { background-color: #7FA6B2; }
+.dot.commercial { background-color: #B4A68A; }
+
+.channel-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.channel-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+
+.channel-name {
+  color: var(--ink-secondary);
+}
+
+.channel-val {
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+@media (max-width: 820px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat-cell {
+    padding: 24px 12px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .stat-cell:nth-child(2n) {
+    border-right: none;
+  }
+  .stat-cell:nth-child(n + 3) {
+    border-bottom: none;
+  }
+  .insights-row {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

@@ -48,34 +48,36 @@
 
       <!-- 右欄：玻璃樹影 × 5×5cm 防撞點 × 手繪台灣野鳥插畫 -->
       <div class="hero-visual">
-        <div class="window-frame">
-          <div class="window-glass">
-            <!-- 真實攝影：陽光樹葉與金背鳩（模擬窗戶映出的真實自然景致） -->
-            <div
-              class="glass-photo-reflection"
-              :style="{ backgroundImage: `url(${assetPath('images/photos/bg-foliage-dove.webp')})` }"
-            ></div>
-            <div class="sunbeam"></div>
-            <!-- 5x5cm 白色防撞圓點陣列 -->
-            <div class="anti-collision-dots" aria-hidden="true"></div>
-            <!-- 玻璃木框分格線 -->
-            <div class="mullion-v"></div>
-            <div class="mullion-h"></div>
-            <div class="window-caption">5×5 cm 外側防撞點陣｜大幅降低撞窗風險</div>
-          </div>
+        <figure class="visual-figure">
+          <div class="window-frame">
+            <div class="window-glass">
+              <!-- 真實攝影：陽光樹葉與金背鳩（模擬窗戶映出的真實自然景致） -->
+              <div
+                class="glass-photo-reflection"
+                :style="{ backgroundImage: `url(${assetPath('images/photos/bg-foliage-dove.webp')})` }"
+              ></div>
+              <div class="sunbeam"></div>
+              <!-- 5x5cm 白色防撞圓點陣列 -->
+              <div class="anti-collision-dots" aria-hidden="true"></div>
+              <!-- 玻璃木框分格線 -->
+              <div class="mullion-v"></div>
+              <div class="mullion-h"></div>
+            </div>
 
-          <!-- 原圖裁切之高解析手繪鳥插畫 -->
-          <img
-            :src="assetPath('images/bird-magpie.png')"
-            alt="飛翔的台灣藍鵲插畫"
-            class="hero-bird-magpie"
-          />
-          <img
-            :src="assetPath('images/bird-barbet.png')"
-            alt="五色鳥插畫"
-            class="hero-bird-barbet"
-          />
-        </div>
+            <!-- 原圖裁切之高解析手繪鳥插畫 -->
+            <img
+              :src="assetPath('images/bird-magpie.png')"
+              alt="飛翔的台灣藍鵲插畫"
+              class="hero-bird-magpie"
+            />
+            <img
+              :src="assetPath('images/bird-barbet.png')"
+              alt="五色鳥插畫"
+              class="hero-bird-barbet"
+            />
+          </div>
+          <figcaption class="window-caption">5×5 cm 外側防撞點陣｜大幅降低撞窗風險</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -324,10 +326,15 @@ defineProps({
   justify-content: center;
 }
 
+.visual-figure {
+  margin: 0;
+  width: 100%;
+  max-width: 470px;
+}
+
 .window-frame {
   position: relative;
   width: 100%;
-  max-width: 470px;
   aspect-ratio: 4 / 4.4;
   padding: 16px;
   background-color: #EAE5D9;
@@ -391,16 +398,13 @@ defineProps({
 }
 
 .window-caption {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  padding: 5px 11px;
-  background-color: rgba(247, 245, 240, 0.9);
-  color: var(--ink-primary);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  border-radius: 2px;
+  margin-top: 14px;
+  padding-left: 72px;
+  text-align: right;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
 }
 
 .hero-bird-magpie {
@@ -511,9 +515,15 @@ defineProps({
   .hero-visual {
     order: -1;
   }
-  .window-frame {
+  .visual-figure {
     max-width: 360px;
+  }
+  .window-frame {
     aspect-ratio: 4 / 3.6;
+  }
+  .window-caption {
+    padding-left: 62px;
+    font-size: 0.74rem;
   }
   .hero-bird-magpie {
     width: 112px;

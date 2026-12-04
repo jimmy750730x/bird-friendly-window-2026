@@ -2,10 +2,10 @@
   <section id="diy" class="editorial-section alt-bg">
     <div class="editorial-container">
       <div class="diy-head">
-        <span class="section-kicker">Chapter 04 · 合｜一百個起點，無限的延伸</span>
+        <span class="section-kicker">Chapter 04 · 合｜九十個起點，下一扇窗由你接力</span>
         <h2 class="section-title">錯過窗貼申請？你也能在家輕鬆 DIY</h2>
         <p class="section-lead">
-          只要掌握 <strong>5×5 公分間距</strong> 與 <strong>貼於玻璃外側</strong> 兩大原則，用文具店常見的圓點貼紙、擦擦筆、油漆筆或垂掛防撞繩，就能親手守護飛過家門前的野鳥。
+          只要掌握 <strong>5×5 公分間距</strong> 與 <strong>貼於玻璃外側</strong> 兩大原則，用文具店常見的戶外圓點貼紙、白色油漆筆或垂掛防撞繩，就能親手守護飛過家門前的野鳥。
         </p>
       </div>
 
@@ -63,7 +63,7 @@
           </div>
 
           <p class="calc-tip">
-            💡 <strong>小秘訣</strong>：沒有貼滿靜電貼的玻璃空隙，可用<strong>白色油漆筆、擦擦筆</strong>補點；窗貼邊緣若翹起，可用透明膠帶封邊更持久！
+            💡 <strong>小秘訣</strong>：補點推薦使用<strong>白色油漆筆或戶外用圓點貼紙</strong>最持久；若使用<strong>擦擦筆</strong>，因墨水遇高溫日曬會變透明，僅建議用於短期測試或陰面窗戶。窗貼邊緣若翹起，可用透明膠帶封邊固定！
           </p>
         </div>
 
@@ -78,8 +78,8 @@
             <li>
               <span class="step-idx">01</span>
               <div>
-                <strong>清潔玻璃外側</strong>
-                <p>仔細擦拭窗戶外側表面，移除灰塵、雜質與油汙。</p>
+                <strong>清潔玻璃外側（可微噴清水）</strong>
+                <p>仔細擦拭窗戶外側，移除灰塵與油汙；亦可於玻璃表面微噴一點清水，幫助後續對位與貼平。</p>
               </div>
             </li>
             <li>
@@ -92,22 +92,22 @@
             <li>
               <span class="step-idx">03</span>
               <div>
-                <strong>對角平整黏貼</strong>
-                <p>角落對準位置後，由上往下緩慢將靜電貼平整覆上。</p>
+                <strong>對齊上緣、由上往下貼平</strong>
+                <p>對準窗框上緣與邊角後，由上往下緩慢將靜電貼平整覆上。</p>
               </div>
             </li>
             <li>
               <span class="step-idx">04</span>
               <div>
                 <strong>輕推排氣</strong>
-                <p>使用乾布、刮刀或直尺由中心向外輕推，排除氣泡。</p>
+                <p>使用乾布、刮刀或直尺由中心向外輕推，排除氣泡與多餘水氣。</p>
               </div>
             </li>
             <li>
               <span class="step-idx">05</span>
               <div>
                 <strong>避免重複撕貼</strong>
-                <p>貼上後避免反覆拉扯重貼以免降低靜電黏性；亦可於玻璃微噴清水幫助貼平。</p>
+                <p>貼上後避免反覆拉扯重貼，以免降低靜電附著力。</p>
               </div>
             </li>
           </ol>

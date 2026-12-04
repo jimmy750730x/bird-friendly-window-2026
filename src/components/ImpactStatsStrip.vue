@@ -29,7 +29,7 @@
         <div class="stat-cell">
           <div class="stat-num font-serif tabular-nums">{{ summary.totalRegions }}</div>
           <div class="stat-unit">縣市涵蓋（含金馬）</div>
-          <div class="stat-note">跨越中央山脈與台灣海峽</div>
+          <div class="stat-note">從本島都會延伸至花東與金馬離島</div>
         </div>
       </div>
 
@@ -37,7 +37,7 @@
       <div class="insights-row">
         <div class="insight-box">
           <div class="insight-head">
-            <span class="insight-title">場域光譜｜校園成為最大主力軍</span>
+            <span class="insight-title">哪些地方一起加入？</span>
             <span class="insight-highlight tabular-nums">{{ summary.schoolPct }}% 來自各級學校</span>
           </div>
           <div class="stacked-bar" role="img" aria-label="場域類型比例分布">
@@ -72,8 +72,8 @@
 
         <div class="insight-box">
           <div class="insight-head">
-            <span class="insight-title">擴散動能｜公部門與民間社群並進</span>
-            <span class="insight-highlight">破圈進入教育與公共體系</span>
+            <span class="insight-title">大家從哪裡得知活動？</span>
+            <span class="insight-highlight">公文與社群雙軌傳播</span>
           </div>
           <div class="channel-pills">
             <div v-for="item in summary.sourceBreakdown" :key="item.source" class="channel-item">
@@ -81,6 +81,7 @@
               <span class="channel-val tabular-nums">{{ item.count }} 筆</span>
             </div>
           </div>
+          <p class="channel-footnote">（此題為選填，有效回覆共 68 筆，其餘未填）</p>
         </div>
       </div>
     </div>
@@ -252,6 +253,12 @@ const pct = (val) => {
 .channel-val {
   font-weight: 700;
   color: var(--ink-primary);
+}
+
+.channel-footnote {
+  margin-top: 10px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
 }
 
 @media (max-width: 820px) {

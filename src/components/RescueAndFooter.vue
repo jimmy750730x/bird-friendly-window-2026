@@ -16,10 +16,10 @@
         <div class="rescue-grid">
           <div class="rescue-step">
             <div class="rs-num font-serif">01</div>
-            <h3 class="font-serif">紙箱靜置、勿餵食喝水</h3>
+            <h3 class="font-serif">紙箱靜置、勿餵食與頻繁查看</h3>
             <p>
-              將昏厥或受傷的野鳥輕放入鋪有衛生紙、具透氣孔的暗色紙箱中靜置觀察 15–30 分鐘，
-              <strong>切勿強行灌水或餵食</strong>，以免嗆傷造成二次傷害。
+              將昏厥或受傷的野鳥輕放入鋪有衛生紙、具透氣孔的暗色紙箱，<strong>置於安靜陰涼處</strong>靜置觀察 15–30 分鐘。
+              <strong>切勿頻繁開箱查看，也不可強行灌水或餵食</strong>，以免造成驚嚇或嗆傷。
             </p>
           </div>
 
@@ -27,8 +27,9 @@
             <div class="rs-num font-serif">02</div>
             <h3 class="font-serif">聯繫在地野鳥救傷單位</h3>
             <p>
-              若靜置後仍無法自行飛離、翅膀下垂或有明顯外傷，請儘速聯繫
-              <strong>台北市野鳥學會救傷中心</strong>或各縣市野生動物救傷單位協助處理。
+              若靜置後仍無法飛離或有明顯外傷，雙北地區可聯繫
+              <a href="https://www.facebook.com/wbstwbr" target="_blank" rel="noopener" class="rescue-link">台北市野鳥學會救傷中心</a>（02-8732-8891）；
+              中南部與離島民眾可直撥全台 24 小時動物保護專線 <strong>1959</strong> 轉介在地救傷單位。
             </p>
           </div>
 
@@ -36,8 +37,9 @@
             <div class="rs-num font-serif">03</div>
             <h3 class="font-serif">拍照紀錄並協助公民回報</h3>
             <p>
-              拍下鳥隻與周邊玻璃環境（含粉拓印或羽毛痕跡），上傳至
-              <strong>「野鳥撞玻璃回報」</strong>社團，讓每一次傷亡都成為改善建築設計的關鍵證據。
+              拍下鳥隻與周邊玻璃環境（含粉拓印或羽毛痕跡），至 Facebook 搜尋並上傳至
+              <a href="https://www.facebook.com/search/groups/?q=%E9%87%8E%E9%B3%A5%E6%92%9E%E7%8E%BB%E7%92%83%E5%9B%9E%E5%A0%B1" target="_blank" rel="noopener" class="rescue-link">「野鳥撞玻璃回報」社團</a>，
+              讓每一次紀錄都成為推動建築改善的關鍵證據。
             </p>
           </div>
         </div>
@@ -56,8 +58,8 @@
           <div class="footer-brand">
             <h3 class="font-serif footer-title">看見玻璃 ◎◎ 看見鳥</h3>
             <p class="footer-tagline">
-              感謝 2026 年全台 90 處響應校園、國家公園、博物館與公民夥伴。<br />
-              每一顆 5×5 公分的小白點，都是城市向自然遞出的溫柔善意。
+              感謝 2026 年全台 90 處響應的學校、國家公園、博物館與每一位公民夥伴。<br />
+              謝謝你們為飛過城市的野鳥，留下一扇看得見的窗。
             </p>
           </div>
 
@@ -75,7 +77,7 @@
 
         <div class="footer-bottom">
           <span>© 2026 百家貼貼 — 友善窗戶改造公民行動計畫｜農業部林業及自然保育署 × 社團法人台北市野鳥學會</span>
-          <span>所有呈現數據皆經去識別化與照片授權稽核</span>
+          <span>民間住宅資料皆已去識別化；照片僅展示同意公開之場域</span>
         </div>
       </div>
     </footer>
@@ -142,6 +144,17 @@ import { assetPath } from '../services/dataService';
   font-size: 0.88rem;
   color: var(--ink-secondary);
   line-height: 1.8;
+}
+
+.rescue-link {
+  color: var(--accent-terracotta-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rescue-link:hover {
+  color: var(--ink-primary);
 }
 
 .editorial-footer {

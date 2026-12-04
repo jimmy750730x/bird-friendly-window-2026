@@ -27,8 +27,8 @@
         <p class="hero-desc">
           對野鳥而言，透明或映出藍天樹影的玻璃是一道看不見的隱形高牆。
           2026 年，<strong>農業部林業及自然保育署</strong>與<strong>社團法人台北市野鳥學會</strong>共同發起「百家貼貼」計畫，
-          號召全台從偏鄉校園到國家級博物館的 <strong>{{ summary.totalApplications }} 處場域</strong>，
-          親手貼上符合國際科學規範的 5×5 公分防撞點，為城市野鳥留下一扇看得見的窗。
+          號召全台從偏鄉校園到國家級博物館的 <strong>{{ summary.totalApplications }} 處場域</strong>響應，
+          並陸續張貼符合國際防撞準則的 5×5 公分白色圓點，為城市野鳥留下一扇看得見的窗。
         </p>
 
         <div class="hero-actions">
@@ -61,7 +61,7 @@
             <!-- 玻璃木框分格線 -->
             <div class="mullion-v"></div>
             <div class="mullion-h"></div>
-            <div class="window-caption">5×5 cm 外側防撞點陣｜預防 90% 以上窗殺</div>
+            <div class="window-caption">5×5 cm 外側防撞點陣｜大幅降低撞窗風險</div>
           </div>
 
           <!-- 原圖裁切之高解析手繪鳥插畫 -->
@@ -87,7 +87,7 @@
           <span class="section-kicker">Chapter 01 · 起</span>
           <h2 class="section-title">看不見的隱形高牆</h2>
           <p class="origin-sub">
-            窗殺（Bird-Window Collision）是都會野鳥最常面臨、卻最容易被忽略的非自然死因之一。
+            窗殺（Bird-Window Collision）是都會野鳥主要的人為致死原因之一，卻往往最容易被忽略。
           </p>
         </div>
 
@@ -95,7 +95,7 @@
           <div class="urgency-callout">
             <div class="urgency-num font-serif tabular-nums">{{ summary.hadCollisionPct }}%</div>
             <div class="urgency-text">
-              <strong>超過八成五的響應場域，都曾真實發生過窗殺悲劇。</strong>
+              <strong>每 10 處響應場域，就有 9 處曾發生窗殺。</strong>
               在 90 處通過審核的場域中，有 <strong>{{ summary.hadCollisionCount }} 處</strong>曾親眼目擊野鳥撞窗、撿拾傷亡個體，或在玻璃上發現清晰的羽毛與粉拓印。
             </div>
           </div>
@@ -104,7 +104,7 @@
             <p>
               「曾經發生過一次五色鳥撞上三樓窗戶死亡、一次鳳頭蒼鷹撞窗後暈倒才飛走；這回又在廁所發現一隻撞窗的鳳頭蒼鷹幼鳥……」
             </p>
-            <footer>— 2026 百家貼貼申請者真實現場紀錄</footer>
+            <footer>— 申請場域真實紀錄</footer>
           </blockquote>
 
           <blockquote class="field-quote">

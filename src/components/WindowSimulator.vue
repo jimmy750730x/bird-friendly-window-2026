@@ -6,8 +6,8 @@
         <h2 class="section-title">貼在「內側」還是「外側」？親眼看看野鳥的視角</h2>
         <p class="section-lead">
           在本次 90 位關心生態的申請者前測中，有高達
-          <strong>{{ summary.quizStats.q3WrongSidePct }}%（近四成）</strong>
-          一開始誤以為貼在玻璃內側或兩側皆可。切換下方按鈕，模擬戶外強光下玻璃反射的真實差異：
+          <strong>{{ summary.quizStats.q3WrongSidePct }}%（{{ summary.quizStats.q3InsidePct }}% 選內側、{{ summary.quizStats.q3BothPct }}% 認為兩側皆可）</strong>
+          一開始答錯了施作位置。切換下方按鈕，模擬戶外強光下玻璃反射的真實差異：
         </p>
       </div>
 
@@ -68,11 +68,11 @@
             <p class="explain-body">{{ currentModeObj.desc }}</p>
 
             <div class="golden-rule-box">
-              <div class="rule-title">國際防鳥撞 5×5 cm 黃金準則</div>
+              <div class="rule-title">國際防鳥撞 5×5 cm 設計準則</div>
               <ul class="rule-list">
-                <li><strong>間距 5×5 公分（2"×2"）</strong>：比小型雀鳥翼展更窄，讓鳥類明確判斷無法穿越。</li>
+                <li><strong>間距 5×5 公分（2"×2"）</strong>：空隙小到鳥類判斷「鑽不過去」，因而主動閃避。</li>
                 <li><strong>圓點直徑 ≥ 6 mm</strong>：確保飛行高速下依然清晰可辨。</li>
-                <li><strong>優先貼於「玻璃外側」</strong>：直接打破表層反光，可預防 <strong>90% 以上</strong>窗殺事件。</li>
+                <li><strong>優先貼於「玻璃外側」</strong>：直接打破表層反光，依據國際防鳥撞準則（American Bird Conservancy）可預防 <strong>90% 以上</strong>窗殺事件。</li>
               </ul>
             </div>
           </div>
@@ -109,7 +109,7 @@ const modes = [
   },
   {
     id: 'inside',
-    badge: '37.8% 常見誤區',
+    badge: '常見誤區',
     label: '貼在玻璃內側',
     tag: '鳥類視角：反光覆蓋內側白點，幾乎看不見',
     statusClass: 'warn',

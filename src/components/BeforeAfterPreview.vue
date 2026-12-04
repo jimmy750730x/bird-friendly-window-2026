@@ -6,7 +6,7 @@
           <span class="section-kicker">Field Gallery · 改造實景紀實</span>
           <h2 class="section-title">Before / After 友善窗戶改造對比</h2>
         </div>
-        <span class="coming-pill">⏳ 改造後（After）照片回收中・敬請期待</span>
+        <span class="coming-pill">⏳ 實景照片回收中</span>
       </div>
 
       <!-- 反灰質感預告框架 -->
@@ -30,18 +30,17 @@
               <div class="mock-desc">貼上 5×5 cm 友善靜電窗貼</div>
             </div>
             <div class="ba-caption">
-              <strong>實景對比滑桿即將上線</strong>
-              <span>嚴格遵循授權：僅展示同意公開之響應場域，並依約標註來源</span>
+              <strong>張貼完成後之實景樣貌</strong>
+              <span>依授權僅展示同意公開之響應場域，並依約標註來源</span>
             </div>
           </div>
         </div>
 
         <!-- 中心柔和磨砂預告徽章 -->
         <div class="ba-overlay-badge">
-          <div class="badge-title font-serif">改造實景陸續回傳中・敬請期待</div>
+          <div class="badge-title font-serif">敬請期待・對比畫廊建置中</div>
           <p class="badge-sub">
-            目前全台 90 處響應場域正陸續張貼並回傳 After 實景照片；待回收整理完成後，
-            將於此處開放「左右拖曳對比」成果畫廊（已排除 22 處不公開授權之照片）。
+            全台 90 處響應場域的 After 實景照片正陸續回傳，整理完成後將於此開放左右拖曳對比畫廊（不含 22 處未授權公開之場域）。
           </p>
         </div>
       </div>

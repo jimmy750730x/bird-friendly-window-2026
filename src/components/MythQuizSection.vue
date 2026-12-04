@@ -1,6 +1,11 @@
 <template>
   <section class="editorial-section quiz-section">
-    <div class="editorial-container">
+    <div
+      class="quiz-photo-bg"
+      :style="{ backgroundImage: `url(${assetPath('images/photos/bg-drongo-sky.webp')})` }"
+      aria-hidden="true"
+    ></div>
+    <div class="editorial-container quiz-content">
       <div class="quiz-intro">
         <div>
           <span class="section-kicker">Interactive Quiz · 30 秒小測驗</span>
@@ -61,6 +66,7 @@
 
 <script setup>
 import { reactive, computed } from 'vue';
+import { assetPath } from '../services/dataService';
 
 const props = defineProps({
   summary: {
@@ -110,8 +116,27 @@ const isCorrect = (q) => {
 
 <style scoped>
 .quiz-section {
+  position: relative;
+  overflow: hidden;
   padding-top: 72px;
   padding-bottom: 72px;
+}
+
+.quiz-photo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 35%;
+  opacity: 0.16;
+  pointer-events: none;
+  filter: saturate(0.7);
+  mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
+}
+
+.quiz-content {
+  position: relative;
+  z-index: 2;
 }
 
 .quiz-intro {

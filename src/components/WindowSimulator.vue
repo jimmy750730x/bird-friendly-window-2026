@@ -37,11 +37,13 @@
             <!-- 2. 貼在內側時的點點層（會被外層強烈樹影反光吃掉！） -->
             <div v-if="activeMode === 'inside'" class="dots-layer dots-inside"></div>
 
-            <!-- 3. 玻璃外層的強烈天空與樹影反射（窗殺元兇） -->
+            <!-- 3. 玻璃外層的強烈天空與樹影反射（使用真實攝影樹林與金背鳩） -->
             <div class="reflection-layer">
-              <div class="ref-sky"></div>
-              <div class="ref-tree ref-tree-l"></div>
-              <div class="ref-tree ref-tree-r"></div>
+              <div
+                class="ref-photo"
+                :style="{ backgroundImage: `url(${assetPath('images/photos/bg-foliage-dove.webp')})` }"
+              ></div>
+              <div class="ref-tint"></div>
               <div class="ref-sheen"></div>
             </div>
 
@@ -221,32 +223,18 @@ const currentModeObj = computed(() => modes.find((m) => m.id === activeMode.valu
   opacity: 0.92;
 }
 
-.ref-sky {
+.ref-photo {
   position: absolute;
   inset: 0;
-  background: linear-gradient(155deg, #86B3C7 0%, #CBE0E6 52%, #90B28F 100%);
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.03);
 }
 
-.ref-tree {
+.ref-tint {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(18px);
-}
-
-.ref-tree-l {
-  width: 68%;
-  height: 74%;
-  bottom: -24%;
-  left: -14%;
-  background: rgba(34, 78, 52, 0.85);
-}
-
-.ref-tree-r {
-  width: 55%;
-  height: 68%;
-  top: 12%;
-  right: -12%;
-  background: rgba(58, 108, 72, 0.75);
+  inset: 0;
+  background: linear-gradient(155deg, rgba(134, 179, 199, 0.24) 0%, rgba(203, 224, 230, 0.12) 50%, rgba(34, 78, 52, 0.22) 100%);
 }
 
 .ref-sheen {

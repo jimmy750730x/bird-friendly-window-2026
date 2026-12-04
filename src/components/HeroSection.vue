@@ -1,5 +1,11 @@
 <template>
   <section id="top" class="hero-section">
+    <!-- 柔和攝影氛圍背景（麻雀與柔焦灰綠散景） -->
+    <div
+      class="hero-photo-bg"
+      :style="{ backgroundImage: `url(${assetPath('images/photos/bg-sparrow-bokeh.webp')})` }"
+      aria-hidden="true"
+    ></div>
     <div class="dot-corner dot-grid-decor" aria-hidden="true"></div>
 
     <div class="editorial-container hero-grid">
@@ -44,10 +50,11 @@
       <div class="hero-visual">
         <div class="window-frame">
           <div class="window-glass">
-            <!-- 模擬窗外陽光與樹冠光影 -->
-            <div class="sky-layer"></div>
-            <div class="foliage-layer foliage-1"></div>
-            <div class="foliage-layer foliage-2"></div>
+            <!-- 真實攝影：陽光樹葉與金背鳩（模擬窗戶映出的真實自然景致） -->
+            <div
+              class="glass-photo-reflection"
+              :style="{ backgroundImage: `url(${assetPath('images/photos/bg-foliage-dove.webp')})` }"
+            ></div>
             <div class="sunbeam"></div>
             <!-- 5x5cm 白色防撞圓點陣列 -->
             <div class="anti-collision-dots" aria-hidden="true"></div>
@@ -129,6 +136,24 @@ defineProps({
   padding-top: 48px;
   padding-bottom: 64px;
   overflow: hidden;
+}
+
+.hero-photo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 62% 38%;
+  opacity: 0.22;
+  pointer-events: none;
+  filter: saturate(0.75);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+}
+
+.hero-grid,
+.origin-block {
+  position: relative;
+  z-index: 2;
 }
 
 .dot-corner {
@@ -319,32 +344,13 @@ defineProps({
   background: linear-gradient(155deg, #A9C8D3 0%, #D3E3E4 42%, #8FB295 100%);
 }
 
-.sky-layer {
+.glass-photo-reflection {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 75% 18%, rgba(255, 252, 240, 0.85) 0%, transparent 52%);
-}
-
-.foliage-layer {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(22px);
-}
-
-.foliage-1 {
-  width: 260px;
-  height: 260px;
-  bottom: -40px;
-  left: -30px;
-  background: rgba(45, 92, 66, 0.65);
-}
-
-.foliage-2 {
-  width: 220px;
-  height: 220px;
-  top: 25%;
-  right: -45px;
-  background: rgba(74, 124, 89, 0.55);
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+  filter: contrast(1.02) brightness(1.04);
 }
 
 .sunbeam {

@@ -10,11 +10,13 @@ dist-ssr/
 .env.*
 !.env.example
 
-# Raw private data (NEVER push to GitHub!)
+# Raw private data & uncompressed source photos (NEVER push to GitHub!)
 data_raw/
+photo/
 *.csv
 *.xlsx
 geocode_cache.json
+photo/
 
 # Editor
 .vscode/

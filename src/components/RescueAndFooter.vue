@@ -2,7 +2,12 @@
   <div>
     <!-- 目擊野鳥撞窗急救指引 -->
     <section class="editorial-section rescue-section">
-      <div class="editorial-container">
+      <div
+        class="rescue-photo-bg"
+        :style="{ backgroundImage: `url(${assetPath('images/photos/bg-raptor-urban.webp')})` }"
+        aria-hidden="true"
+      ></div>
+      <div class="editorial-container rescue-inner">
         <div class="rescue-head">
           <span class="section-kicker">Emergency Guide · 目擊撞窗怎麼辦？</span>
           <h2 class="section-title">發現受傷或昏厥野鳥的 3 個正確步驟</h2>
@@ -39,8 +44,13 @@
       </div>
     </section>
 
-    <!-- 雜誌風致謝頁尾 -->
+    <!-- 雜誌風致謝頁尾（融入飛翔猛禽意境攝影） -->
     <footer class="editorial-footer">
+      <div
+        class="footer-photo-bg"
+        :style="{ backgroundImage: `url(${assetPath('images/photos/bg-kite-flying.webp')})` }"
+        aria-hidden="true"
+      ></div>
       <div class="editorial-container footer-inner">
         <div class="footer-top">
           <div class="footer-brand">
@@ -77,6 +87,28 @@ import { assetPath } from '../services/dataService';
 </script>
 
 <style scoped>
+.rescue-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.rescue-photo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 35% 32%;
+  opacity: 0.14;
+  pointer-events: none;
+  filter: grayscale(20%) contrast(0.95);
+  mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 85%, transparent 100%);
+}
+
+.rescue-inner {
+  position: relative;
+  z-index: 2;
+}
+
 .rescue-head {
   margin-bottom: 28px;
 }
@@ -113,9 +145,27 @@ import { assetPath } from '../services/dataService';
 }
 
 .editorial-footer {
+  position: relative;
+  overflow: hidden;
   background-color: var(--ink-primary);
   color: #E8E5DC;
   padding: 56px 0 32px;
+}
+
+.footer-photo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 75% 45%;
+  opacity: 0.16;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: contrast(1.15) grayscale(35%);
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 2;
 }
 
 .footer-top {

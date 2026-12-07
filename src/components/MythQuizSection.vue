@@ -45,13 +45,12 @@
             </button>
           </div>
 
-          <transition name="fade-up">
-            <div v-if="answers[q.id]" class="quiz-feedback">
+          <transition name="fade-up" mode="out-in">
+            <div v-if="getChosenOption(q)" :key="answers[q.id]" class="quiz-feedback">
               <div class="fb-head">
-                <strong v-if="isCorrect(q)">✓ 答對了！觀念非常正確</strong>
-                <strong v-else>✕ 差一點！這正是多數人最常掉入的迷思</strong>
+                <strong>{{ getChosenOption(q).feedbackTitle }}</strong>
               </div>
-              <p class="fb-body">{{ q.explanation }}</p>
+              <p class="fb-body">{{ getChosenOption(q).feedback }}</p>
               <div class="fb-stat">
                 <span class="stat-tag">90 位申請者真實前測</span>
                 <span>{{ q.realStatText }}</span>
@@ -82,24 +81,62 @@ const questions = computed(() => [
     id: 'q2',
     title: '為了讓鳥類看見玻璃窗戶，下列哪一種防撞布置最有效？',
     options: [
-      { id: 'A', text: '在玻璃角落貼上一張老鷹（猛禽）剪影貼紙', isCorrect: false },
-      { id: 'B', text: '把室內的窗簾全部拉起來', isCorrect: false },
-      { id: 'C', text: '遵循 5×5 公分間距，在玻璃佈滿點或線', isCorrect: true },
+      {
+        id: 'A',
+        text: '在玻璃角落貼上一張老鷹（猛禽）剪影貼紙',
+        isCorrect: false,
+        feedbackTitle: '✕ 這是台灣最常見的防撞迷思！',
+        feedback:
+          '研究顯示，單貼一兩張猛禽貼紙幾乎無效——野鳥不會因為角落有剪影就不敢靠近，牠們只會避開「貼紙本身那一小塊」，依然會直接撞上旁邊大片反光玻璃。唯有依 5×5 公分間距佈滿整面窗戶，才能讓野鳥判斷「鑽不過去」而主動繞飛。',
+      },
+      {
+        id: 'B',
+        text: '把室內的窗簾全部拉起來',
+        isCorrect: false,
+        feedbackTitle: '✕ 拉上窗簾反而可能讓反光更像鏡子！',
+        feedback:
+          '拉上室內窗簾（尤其是深色窗簾）雖然能擋住「穿透感」，但白天室外光線比室內亮得多，反而會讓玻璃表層變成一面更清晰的鏡子，把戶外的天空與綠樹倒映得更逼真。要讓野鳥看見玻璃，仍須在窗戶外側以 5×5 公分間距佈滿點或線。',
+      },
+      {
+        id: 'C',
+        text: '遵循 5×5 公分間距，在玻璃佈滿點或線',
+        isCorrect: true,
+        feedbackTitle: '✓ 答對了！觀念非常正確',
+        feedback:
+          '沒錯！當整面玻璃上的視覺記號間距縮短到 5×5 公分以內，空隙小到野鳥會判斷「無法穿越」，就能從遠處主動轉彎閃避，大幅降低撞窗風險。',
+      },
     ],
-    explanation:
-      '貼單一張猛禽貼紙幾乎無效！鳥類只會避開「貼紙本身那一小塊」，依然會直接撞上旁邊大片空白反光玻璃。唯有密集的 5×5cm 間距才能讓鳥類知道整面玻璃無法飛過。',
     realStatText: `本次申請者已有 ${(100 - props.summary.quizStats.q2WrongPct).toFixed(1)}% 掌握 5×5cm 規則，但仍有 ${props.summary.quizStats.q2RaptorMythPct}% 停留在「猛禽貼紙」的舊迷思。`,
   },
   {
     id: 'q3',
     title: '友善防撞窗貼或點陣記號，應優先施作在玻璃的哪一側？',
     options: [
-      { id: 'A', text: '玻璃窗戶外側（直接接觸室外空氣的一面）', isCorrect: true },
-      { id: 'B', text: '玻璃窗戶內側（避免風吹日曬）', isCorrect: false },
-      { id: 'C', text: '貼內側或外側效果都一樣', isCorrect: false },
+      {
+        id: 'A',
+        text: '玻璃窗戶外側（直接接觸室外空氣的一面）',
+        isCorrect: true,
+        feedbackTitle: '✓ 答對了！抓住了最關鍵的細節',
+        feedback:
+          '完全正確！貼在直接接觸室外空氣的那一面，才能在第一時間打破玻璃表面的天空與樹影倒影，讓高速飛行的野鳥清楚看見障礙物。',
+      },
+      {
+        id: 'B',
+        text: '玻璃窗戶內側（避免風吹日曬）',
+        isCorrect: false,
+        feedbackTitle: '✕ 擔心日曬而貼在裡面，防護效果會大打折扣！',
+        feedback:
+          '這是最容易踩到的實作盲區！白天室外光線遠強於室內，玻璃外層會形成強烈的天空與樹影倒影，貼在室內側的點點會直接被表層反光蓋掉，從鳥的視角幾乎看不見。若擔心貼紙邊緣翹起，建議仍貼在外側並用透明膠帶封邊，或改用白色油漆筆、垂掛防撞繩。',
+      },
+      {
+        id: 'C',
+        text: '貼內側或外側效果都一樣',
+        isCorrect: false,
+        feedbackTitle: '✕ 內側與外側的效果其實天差地遠！',
+        feedback:
+          '從室內往外看，貼哪一面似乎差不多；但從室外飛來的野鳥眼中看，玻璃表面會像鏡子般反射藍天與樹林。貼在「內側」的記號會被鏡面反光吃掉，唯有貼在與室外空氣接觸的「外側」，才能直接截斷反光、真正發揮警示作用。（您可以回頭滑動上方的「光學模擬器」親眼對比！）',
+      },
     ],
-    explanation:
-      '白天室外光線強於室內，玻璃表層會像鏡子一樣反射天空與樹影。貼在內側會被外層反光遮蔽，唯有貼在「外側」才能真正截斷鏡面反射。',
     realStatText: `高達 ${props.summary.quizStats.q3WrongSidePct}% 的申請者一開始答錯（${props.summary.quizStats.q3InsidePct}% 選內側、${props.summary.quizStats.q3BothPct}% 認為兩側皆可），這也是本計畫最重要的科普突破！`,
   },
 ]);
@@ -108,9 +145,9 @@ const selectAnswer = (qId, optId) => {
   answers[qId] = optId;
 };
 
-const isCorrect = (q) => {
-  const chosen = q.options.find((o) => o.id === answers[q.id]);
-  return Boolean(chosen && chosen.isCorrect);
+const getChosenOption = (q) => {
+  if (!answers[q.id]) return null;
+  return q.options.find((o) => o.id === answers[q.id]) || null;
 };
 </script>
 

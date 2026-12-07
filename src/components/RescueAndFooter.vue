@@ -77,13 +77,7 @@
 
         <div class="footer-bottom">
           <span>© 2026 百家貼貼 — 友善窗戶改造公民行動計畫｜農業部林業及自然保育署 × 社團法人台北市野鳥學會</span>
-          <div class="footer-bottom-right">
-            <span>民間住宅資料皆已去識別化；照片僅展示同意公開之場域</span>
-            <button type="button" class="theme-switch-link" @click="$emit('toggle-theme')">
-              <template v-if="theme === 'illustrated'">📷 切回攝影雜誌風（預設版）</template>
-              <template v-else>🎨 預覽自然插畫風（第二版）</template>
-            </button>
-          </div>
+          <span>民間住宅資料皆已去識別化；照片僅展示同意公開之場域</span>
         </div>
       </div>
     </footer>

@@ -466,14 +466,17 @@ const openStreetView = async (rec) => {
 
   if (!window.google?.maps || !svContainer.value) return;
   try {
-    const { StreetViewService, StreetViewPanorama, StreetViewStatus } =
-      await window.google.maps.importLibrary('streetview');
-    const svService = new StreetViewService();
+    const svLib = await window.google.maps.importLibrary('streetView');
+    const SVService = svLib.StreetViewService || window.google.maps.StreetViewService;
+    const SVPanorama = svLib.StreetViewPanorama || window.google.maps.StreetViewPanorama;
+    const okStatus = svLib.StreetViewStatus?.OK || window.google.maps.StreetViewStatus?.OK || 'OK';
+
+    const svService = new SVService();
     svService.getPanorama(
       { location: { lat: rec.lat, lng: rec.lng }, radius: 250 },
       (data, status) => {
-        if (status === StreetViewStatus.OK && data?.location?.latLng) {
-          streetViewPano = new StreetViewPanorama(svContainer.value, {
+        if (status === okStatus && data?.location?.latLng) {
+          streetViewPano = new SVPanorama(svContainer.value, {
             position: data.location.latLng,
             pov: { heading: 0, pitch: 5 },
             zoom: 1,
@@ -486,6 +489,7 @@ const openStreetView = async (rec) => {
       }
     );
   } catch (err) {
+    console.error('Street View load error:', err);
     svError.value = '載入街景服務時發生錯誤，請稍後再試。';
   }
 };

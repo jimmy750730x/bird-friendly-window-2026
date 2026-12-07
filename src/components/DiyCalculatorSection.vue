@@ -1,6 +1,11 @@
 <template>
-  <section id="diy" class="editorial-section alt-bg">
-    <div class="editorial-container">
+  <section id="diy" class="editorial-section alt-bg diy-section">
+    <div
+      class="diy-photo-bg"
+      :style="{ backgroundImage: `url(${assetPath('images/photos/bg-whiteeye-tree.webp')})` }"
+      aria-hidden="true"
+    ></div>
+    <div class="editorial-container diy-inner">
       <div class="diy-head">
         <span class="section-kicker">Chapter 04 · 合｜九十個起點，下一扇窗由你接力</span>
         <h2 class="section-title">錯過窗貼申請？你也能在家輕鬆 DIY</h2>
@@ -136,6 +141,28 @@ const estimatedStrings = computed(() => Math.max(2, Math.floor(widthCm.value / 1
 </script>
 
 <style scoped>
+.diy-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.diy-photo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.13;
+  pointer-events: none;
+  filter: saturate(0.75);
+  mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 82%, transparent 100%);
+}
+
+.diy-inner {
+  position: relative;
+  z-index: 2;
+}
+
 .diy-head {
   margin-bottom: 32px;
 }

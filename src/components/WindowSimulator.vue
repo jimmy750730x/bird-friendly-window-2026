@@ -37,11 +37,11 @@
             <!-- 2. 貼在內側時的點點層（會被外層強烈樹影反光吃掉！） -->
             <div v-if="activeMode === 'inside'" class="dots-layer dots-inside"></div>
 
-            <!-- 3. 玻璃外層的強烈天空與樹影反射（使用綠繡眼與陽光綠葉攝影） -->
+            <!-- 3. 玻璃外層的強烈天空與樹影反射（使用專職提供之八里五色鳥與綠葉攝影） -->
             <div class="reflection-layer">
               <div
                 class="ref-photo"
-                :style="{ backgroundImage: `url(${assetPath('images/photos/bg-whiteeye-tree.webp')})` }"
+                :style="{ backgroundImage: `url(${assetPath('images/photos/bg-barbet-bali.webp')})` }"
               ></div>
               <div class="ref-tint"></div>
               <div class="ref-sheen"></div>

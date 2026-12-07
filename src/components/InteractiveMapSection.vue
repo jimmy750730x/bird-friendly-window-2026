@@ -1,6 +1,12 @@
 <template>
   <section id="action" class="editorial-section alt-bg map-section">
-    <div class="editorial-container">
+    <div
+      v-if="theme !== 'illustrated'"
+      class="map-photo-bg"
+      :style="{ backgroundImage: `url(${assetPath('images/photos/bg-barbet-flight-2.webp')})` }"
+      aria-hidden="true"
+    ></div>
+    <div class="editorial-container map-inner">
       <div class="map-head">
         <div>
           <span class="section-kicker">Chapter 03 · 轉｜跨海響應的公民行動</span>
@@ -161,6 +167,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
+import { assetPath } from '../services/dataService';
 
 const props = defineProps({
   records: { type: Array, required: true },
@@ -541,6 +548,28 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.map-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.map-photo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 20%;
+  opacity: 0.14;
+  pointer-events: none;
+  filter: saturate(0.75);
+  mask-image: linear-gradient(180deg, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+.map-inner {
+  position: relative;
+  z-index: 2;
+}
+
 .map-head {
   margin-bottom: 24px;
 }

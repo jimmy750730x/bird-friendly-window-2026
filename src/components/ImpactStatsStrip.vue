@@ -1,6 +1,12 @@
 <template>
   <section class="stats-strip-section">
-    <div class="editorial-container">
+    <div
+      v-if="theme !== 'illustrated'"
+      class="stats-photo-bg"
+      :style="{ backgroundImage: `url(${assetPath('images/photos/bg-barbet-flight-1.webp')})` }"
+      aria-hidden="true"
+    ></div>
+    <div class="editorial-container stats-inner">
       <div class="stats-header">
         <div v-if="theme === 'illustrated'" class="botanical-divider" aria-hidden="true">
           <span class="div-line"></span>
@@ -127,7 +133,26 @@ const pct = (val) => {
 
 <style scoped>
 .stats-strip-section {
+  position: relative;
+  overflow: hidden;
   padding: 24px 0 64px;
+}
+
+.stats-photo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 42%;
+  opacity: 0.16;
+  pointer-events: none;
+  filter: saturate(0.8);
+  mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 82%, transparent 100%);
+}
+
+.stats-inner {
+  position: relative;
+  z-index: 2;
 }
 
 .stats-header {

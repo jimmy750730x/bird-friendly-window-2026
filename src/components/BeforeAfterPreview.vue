@@ -1,6 +1,11 @@
 <template>
   <section class="editorial-section ba-section">
-    <div class="editorial-container">
+    <div
+      class="ba-photo-bg"
+      :style="{ backgroundImage: `url(${assetPath('images/photos/bg-barbet-bokeh.webp')})` }"
+      aria-hidden="true"
+    ></div>
+    <div class="editorial-container ba-inner">
       <div class="ba-header">
         <div>
           <span class="section-kicker">Field Gallery · 改造實景紀實</span>
@@ -47,7 +52,33 @@
   </section>
 </template>
 
+<script setup>
+import { assetPath } from '../services/dataService';
+</script>
+
 <style scoped>
+.ba-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.ba-photo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 70% 40%;
+  opacity: 0.15;
+  pointer-events: none;
+  filter: saturate(0.75);
+  mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 80%, transparent 100%);
+}
+
+.ba-inner {
+  position: relative;
+  z-index: 2;
+}
+
 .ba-header {
   display: flex;
   align-items: flex-end;

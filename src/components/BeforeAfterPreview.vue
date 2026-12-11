@@ -5,55 +5,153 @@
       :style="{ backgroundImage: `url(${assetPath('images/photos/bg-barbet-bokeh.webp')})` }"
       aria-hidden="true"
     ></div>
+
     <div class="editorial-container ba-inner">
       <div class="ba-header">
         <div>
           <span class="section-kicker">Field Gallery · 改造實景紀實</span>
           <h2 class="section-title">Before / After 友善窗戶改造對比</h2>
+          <p class="section-lead">
+            精選全台 <strong>{{ cases.length }} 處</strong>已回傳且同意公開之真實改造案例。左側為改造前反光或透明玻璃，右側為張貼 5×5 cm 友善窗貼後之實拍（點擊照片可放大檢視細節）。
+          </p>
+        </div>
+
+        <div v-if="cases.length" class="ba-nav-controls">
+          <span class="ba-counter tabular-nums">
+            {{ String(activeIndex + 1).padStart(2, '0') }} / {{ String(cases.length).padStart(2, '0') }}
+          </span>
+          <button type="button" class="nav-arrow" aria-label="上一組案例" @click="prevCase">←</button>
+          <button type="button" class="nav-arrow" aria-label="下一組案例" @click="nextCase">→</button>
         </div>
       </div>
 
-      <!-- 反灰質感預告框架 -->
-      <div class="ba-preview-wrapper" aria-label="Before 與 After 改造對比預告區">
-        <div class="ba-grid">
-          <div class="ba-card">
-            <div class="ba-photo-mock before-mock">
-              <div class="mock-label">BEFORE｜改造前</div>
-              <div class="mock-desc">高反光落地玻璃倒映樹影</div>
-            </div>
-            <div class="ba-caption">
-              <strong>校園與公共場域高風險窗戶</strong>
-              <span>透明走廊、活動中心與水岸遊客中心大片玻璃</span>
-            </div>
-          </div>
+      <!-- 12 處場域快選膠囊列（嚴格依使用者選擇之公開程度呈現） -->
+      <div v-if="cases.length" class="case-selector no-scrollbar" role="tablist" aria-label="改造實景案例切換">
+        <button
+          v-for="(item, idx) in cases"
+          :key="item.id"
+          type="button"
+          role="tab"
+          :aria-selected="activeIndex === idx"
+          :class="['case-chip', { active: activeIndex === idx }]"
+          @click="activeIndex = idx"
+        >
+          <span class="chip-idx tabular-nums">{{ String(idx + 1).padStart(2, '0') }}</span>
+          <span>{{ item.location }}</span>
+        </button>
+      </div>
 
-          <div class="ba-card">
-            <div class="ba-photo-mock after-mock">
-              <div class="mock-dots"></div>
-              <div class="mock-label">AFTER｜改造後</div>
-              <div class="mock-desc">貼上 5×5 cm 友善靜電窗貼</div>
-            </div>
-            <div class="ba-caption">
-              <strong>張貼完成後之實景樣貌</strong>
-              <span>依授權僅展示同意公開之響應場域，並依約標註來源</span>
-            </div>
+      <!-- 主對比展示框：左前・右後 -->
+      <div v-if="currentCase" class="ba-showcase">
+        <div class="showcase-top">
+          <div class="showcase-title-group">
+            <h3 class="font-serif showcase-location">{{ currentCase.location }}</h3>
+            <span class="showcase-spot">張貼位置：{{ currentCase.spot }}</span>
           </div>
+          <span v-if="currentCase.credit" class="showcase-credit">{{ currentCase.credit }}</span>
         </div>
 
-        <!-- 中心柔和磨砂預告徽章 -->
-        <div class="ba-overlay-badge">
-          <div class="badge-title font-serif">After 實景照片陸續回收中</div>
-          <p class="badge-sub">
-            待全台響應場域回傳整理後，將於此開放左右拖曳對比畫廊（不含 22 處未授權公開之場域）。
-          </p>
+        <div class="pair-grid">
+          <!-- 左側：Before -->
+          <figure class="photo-card" @click="openLightbox(currentCase.beforeImg, `${currentCase.location} — BEFORE｜改造前`)">
+            <div class="photo-frame">
+              <img
+                :src="assetPath(currentCase.beforeImg)"
+                :alt="`${currentCase.location} 改造前照片`"
+                loading="lazy"
+              />
+              <span class="photo-tag tag-before">BEFORE｜改造前</span>
+              <span class="zoom-hint">🔍 放大</span>
+            </div>
+          </figure>
+
+          <!-- 中間過場箭頭 -->
+          <div class="pair-arrow" aria-hidden="true">→</div>
+
+          <!-- 右側：After / 遠景 -->
+          <figure class="photo-card" @click="openLightbox(currentCase.afterImg, `${currentCase.location} — ${currentCase.afterLabel}`)">
+            <div class="photo-frame">
+              <img
+                :src="assetPath(currentCase.afterImg)"
+                :alt="`${currentCase.location} 改造後照片`"
+                loading="lazy"
+              />
+              <span class="photo-tag tag-after">{{ currentCase.afterLabel }}</span>
+              <span class="zoom-hint">🔍 放大</span>
+            </div>
+          </figure>
+        </div>
+
+        <!-- 申請者回饋心得（若有） -->
+        <blockquote v-if="currentCase.quote" class="case-quote">
+          <p>{{ currentCase.quote }}</p>
+        </blockquote>
+
+        <div class="showcase-footer">
+          <span class="privacy-caption">※ 場域名稱皆依回報表單之公開意願（完整場域／行政區／縣市）呈現，僅收錄同意公開照片之場域。</span>
+          <div class="mobile-pager">
+            <button type="button" class="pager-btn" @click="prevCase">← 上一組</button>
+            <button type="button" class="pager-btn" @click="nextCase">下一組 →</button>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- 點擊放大燈箱（完整原比例檢視） -->
+    <transition name="lb-fade">
+      <div v-if="lightboxImg" class="lb-backdrop" @click.self="closeLightbox">
+        <div class="lb-dialog">
+          <div class="lb-header">
+            <span class="lb-title">{{ lightboxCaption }}</span>
+            <button type="button" class="lb-close" aria-label="關閉大圖" @click="closeLightbox">✕</button>
+          </div>
+          <div class="lb-img-wrap">
+            <img :src="assetPath(lightboxImg)" :alt="lightboxCaption" />
+          </div>
+        </div>
+      </div>
+    </transition>
   </section>
 </template>
 
 <script setup>
-import { assetPath } from '../services/dataService';
+import { ref, computed, onMounted } from 'vue';
+import { assetPath, fetchGalleryData } from '../services/dataService';
+
+const cases = ref([]);
+const activeIndex = ref(0);
+const lightboxImg = ref('');
+const lightboxCaption = ref('');
+
+const currentCase = computed(() => cases.value[activeIndex.value] || null);
+
+const prevCase = () => {
+  if (!cases.value.length) return;
+  activeIndex.value = (activeIndex.value - 1 + cases.value.length) % cases.value.length;
+};
+
+const nextCase = () => {
+  if (!cases.value.length) return;
+  activeIndex.value = (activeIndex.value + 1) % cases.value.length;
+};
+
+const openLightbox = (imgPath, caption) => {
+  lightboxImg.value = imgPath;
+  lightboxCaption.value = caption;
+};
+
+const closeLightbox = () => {
+  lightboxImg.value = '';
+  lightboxCaption.value = '';
+};
+
+onMounted(async () => {
+  try {
+    cases.value = await fetchGalleryData();
+  } catch (err) {
+    console.error('Failed to load gallery data:', err);
+  }
+});
 </script>
 
 <style scoped>
@@ -67,7 +165,7 @@ import { assetPath } from '../services/dataService';
   inset: 0;
   background-size: cover;
   background-position: 70% 40%;
-  opacity: 0.15;
+  opacity: 0.14;
   pointer-events: none;
   filter: saturate(0.75);
   mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 80%, transparent 100%);
@@ -83,143 +181,347 @@ import { assetPath } from '../services/dataService';
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   flex-wrap: wrap;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
-.coming-pill {
+.ba-nav-controls {
   display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
-  background-color: #E7E5DE;
-  color: #5C6660;
-  border: 1px solid rgba(30, 58, 47, 0.16);
-  border-radius: 999px;
-  font-size: 0.82rem;
+  gap: 8px;
+}
+
+.ba-counter {
+  font-size: 0.86rem;
   font-weight: 600;
+  color: var(--ink-muted);
+  margin-right: 4px;
 }
 
-.ba-preview-wrapper {
-  position: relative;
-  border: 1px dashed var(--hairline-strong);
-  background-color: #EFECE6;
-  padding: 28px;
-  overflow: hidden;
-}
-
-.ba-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  filter: grayscale(88%) opacity(0.55);
-  pointer-events: none;
-  user-select: none;
-}
-
-.ba-card {
-  background-color: #F7F5F0;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.ba-photo-mock {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  display: flex;
-  flex-direction: column;
+.nav-arrow {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border-radius: 50%;
+  font-size: 1rem;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  text-align: center;
+  transition: all 0.2s ease;
 }
 
-.before-mock {
-  background: linear-gradient(140deg, #98A5A8 0%, #C2CAC8 50%, #86958B 100%);
-  color: #2E3633;
+.nav-arrow:hover {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #F7F5F0;
 }
 
-.after-mock {
-  background: linear-gradient(140deg, #A2B0B3 0%, #CBD2D0 50%, #92A197 100%);
-  color: #2E3633;
+/* 12 處場域快選列 */
+.case-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  -webkit-overflow-scrolling: touch;
 }
 
-.mock-dots {
-  position: absolute;
-  inset: 14%;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 3.5px, transparent 4px);
-  background-size: 24px 24px;
+.case-chip {
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 6px 14px;
+  background-color: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s ease;
 }
 
-.mock-label {
+.case-chip:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+.case-chip.active {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #F7F5F0;
+}
+
+.chip-idx {
+  font-size: 0.7rem;
+  opacity: 0.72;
+}
+
+/* 主展示卡片 */
+.ba-showcase {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-card);
+  padding: 26px 28px 22px;
+}
+
+.showcase-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.showcase-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.showcase-location {
+  font-size: 1.32rem;
+  color: var(--ink-primary);
+}
+
+.showcase-spot {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.showcase-credit {
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--hairline);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* 左前・右後並排格線 */
+.pair-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.photo-card {
+  margin: 0;
+  cursor: zoom-in;
+}
+
+.photo-frame {
   position: relative;
-  z-index: 2;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #E8E4DA;
+  border: 1px solid var(--hairline);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.photo-card:hover .photo-frame img {
+  transform: scale(1.03);
+}
+
+.photo-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 11px;
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  padding: 3px 10px;
-  background-color: rgba(255, 255, 255, 0.86);
-  margin-bottom: 6px;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+  backdrop-filter: blur(6px);
 }
 
-.mock-desc {
-  position: relative;
-  z-index: 2;
-  font-size: 0.84rem;
-  font-weight: 500;
+.tag-before {
+  background-color: rgba(30, 58, 47, 0.82);
+  color: #F7F5F0;
 }
 
-.ba-caption {
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.84rem;
-  color: #5E6662;
+.tag-after {
+  background-color: rgba(200, 125, 85, 0.92);
+  color: #FFFFFF;
 }
 
-.ba-overlay-badge {
+.zoom-hint {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(520px, calc(100% - 32px));
-  background-color: rgba(247, 245, 240, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--hairline-strong);
-  box-shadow: 0 12px 32px rgba(30, 58, 47, 0.12);
-  padding: 24px 28px;
-  text-align: center;
-}
-
-.badge-title {
-  font-size: 1.2rem;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  background-color: rgba(247, 245, 240, 0.88);
   color: var(--ink-primary);
-  margin-bottom: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+  opacity: 0.85;
 }
 
-.badge-sub {
-  font-size: 0.86rem;
-  color: var(--ink-secondary);
+.pair-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--hairline-strong);
+  color: var(--accent-terracotta);
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.case-quote {
+  margin: 18px 0 0;
+  padding: 14px 18px;
+  background-color: var(--bg-paper);
+  border-left: 3px solid var(--accent-terracotta);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: var(--ink-primary);
   line-height: 1.75;
 }
 
-@media (max-width: 768px) {
-  .ba-preview-wrapper {
-    padding: 16px;
+.showcase-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.privacy-caption {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.mobile-pager {
+  display: none;
+  gap: 10px;
+}
+
+.pager-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* 燈箱 */
+.lb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: rgba(18, 30, 24, 0.86);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.lb-dialog {
+  max-width: 960px;
+  width: 100%;
+  max-height: 92vh;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--hairline-strong);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.lb-title {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.lb-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.lb-img-wrap {
+  padding: 12px;
+  background-color: #16201C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.lb-img-wrap img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+}
+
+.lb-fade-enter-active,
+.lb-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.lb-fade-enter-from,
+.lb-fade-leave-to {
+  opacity: 0;
+}
+
+@media (max-width: 780px) {
+  .ba-showcase {
+    padding: 18px 16px;
   }
-  .ba-grid {
+  .pair-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 10px;
   }
-  .ba-overlay-badge {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
+  .pair-arrow {
+    margin: 0 auto;
+    transform: rotate(90deg);
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+  .mobile-pager {
+    display: flex;
     width: 100%;
-    margin-top: 16px;
-    padding: 18px;
+    justify-content: space-between;
   }
 }
 </style>

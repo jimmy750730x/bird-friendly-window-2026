@@ -26,10 +26,17 @@
       </div>
 
       <!-- 12 處場域快選膠囊列（嚴格依使用者選擇之公開程度呈現） -->
-      <div v-if="cases.length" class="case-selector no-scrollbar" role="tablist" aria-label="改造實景案例切換">
+      <div
+        v-if="cases.length"
+        ref="selectorRef"
+        class="case-selector no-scrollbar"
+        role="tablist"
+        aria-label="改造實景案例切換"
+      >
         <button
           v-for="(item, idx) in cases"
           :key="item.id"
+          :ref="(el) => setChipRef(el, idx)"
           type="button"
           role="tab"
           :aria-selected="activeIndex === idx"
@@ -115,13 +122,36 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, watch, nextTick, onMounted } from 'vue';
 import { assetPath, fetchGalleryData } from '../services/dataService';
 
 const cases = ref([]);
 const activeIndex = ref(0);
 const lightboxImg = ref('');
 const lightboxCaption = ref('');
+const selectorRef = ref(null);
+const chipRefs = ref([]);
+
+const setChipRef = (el, idx) => {
+  if (el) chipRefs.value[idx] = el;
+};
+
+const scrollActiveChipIntoView = async () => {
+  await nextTick();
+  const container = selectorRef.value;
+  const chip = chipRefs.value[activeIndex.value];
+  if (!container || !chip) return;
+
+  const targetLeft = chip.offsetLeft - container.clientWidth / 2 + chip.clientWidth / 2;
+  container.scrollTo({
+    left: Math.max(0, targetLeft),
+    behavior: 'smooth',
+  });
+};
+
+watch(activeIndex, () => {
+  scrollActiveChipIntoView();
+});
 
 const currentCase = computed(() => cases.value[activeIndex.value] || null);
 

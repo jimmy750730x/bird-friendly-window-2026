@@ -1,0 +1,122 @@
+[
+  {
+    "id": "0350915A4_2",
+    "location": "基隆市｜隆聖國小",
+    "spot": "會議室與廁所外牆玻璃",
+    "beforeImg": "images/gallery/case_01_before.webp",
+    "afterImg": "images/gallery/case_01_after.webp",
+    "afterLabel": "AFTER｜遠景實拍",
+    "credit": "照片來源：隆聖國小",
+    "quote": ""
+  },
+  {
+    "id": "0380916B4",
+    "location": "台南市｜國立台南家齊高中",
+    "spot": "學校中廊窗戶",
+    "beforeImg": "images/gallery/case_02_before.webp",
+    "afterImg": "images/gallery/case_02_after.webp",
+    "afterLabel": "AFTER｜遠景實拍",
+    "credit": "",
+    "quote": "「帶著學生一起貼，也替他們做了防窗殺的生命教育與張貼注意事項，是很好的機會教育。」"
+  },
+  {
+    "id": "0561007F4",
+    "location": "南投縣｜臺大山地實驗農場",
+    "spot": "辦公室窗戶",
+    "beforeImg": "images/gallery/case_03_before.webp",
+    "afterImg": "images/gallery/case_03_after.webp",
+    "afterLabel": "AFTER｜遠景實拍",
+    "credit": "照片來源：臺大山地實驗農場",
+    "quote": ""
+  },
+  {
+    "id": "0671013B4",
+    "location": "台東縣｜關山國中",
+    "spot": "音樂教室玻璃窗",
+    "beforeImg": "images/gallery/case_04_before.webp",
+    "afterImg": "images/gallery/case_04_after.webp",
+    "afterLabel": "AFTER｜改造後",
+    "credit": "",
+    "quote": "「學校的玻璃很多，以後會繼續找經費貼上未完成的玻璃窗，希望能再降低窗殺的狀況。」"
+  },
+  {
+    "id": "0731103B4",
+    "location": "桃園市｜桃園市立會稽國中",
+    "spot": "學校教室玻璃",
+    "beforeImg": "images/gallery/case_05_before.webp",
+    "afterImg": "images/gallery/case_05_after.webp",
+    "afterLabel": "AFTER｜遠景實拍",
+    "credit": "",
+    "quote": ""
+  },
+  {
+    "id": "0851124E4",
+    "location": "新竹市｜高峰國小",
+    "spot": "教室窗戶",
+    "beforeImg": "images/gallery/case_06_before.webp",
+    "afterImg": "images/gallery/case_06_after.webp",
+    "afterLabel": "AFTER｜遠景實拍",
+    "credit": "",
+    "quote": ""
+  },
+  {
+    "id": "0160903A3",
+    "location": "新竹縣",
+    "spot": "農場場房大門",
+    "beforeImg": "images/gallery/case_07_before.webp",
+    "afterImg": "images/gallery/case_07_after.webp",
+    "afterLabel": "AFTER｜遠景實拍",
+    "credit": "",
+    "quote": ""
+  },
+  {
+    "id": "0420922E4",
+    "location": "南投縣鹿谷鄉",
+    "spot": "視聽教室玻璃",
+    "beforeImg": "images/gallery/case_08_before.webp",
+    "afterImg": "images/gallery/case_08_after.webp",
+    "afterLabel": "AFTER｜改造後",
+    "credit": "",
+    "quote": ""
+  },
+  {
+    "id": "0480929E4",
+    "location": "台北市信義區",
+    "spot": "辦公室外的露台玻璃",
+    "beforeImg": "images/gallery/case_09_before.webp",
+    "afterImg": "images/gallery/case_09_after.webp",
+    "afterLabel": "AFTER｜改造後",
+    "credit": "",
+    "quote": ""
+  },
+  {
+    "id": "0080831E4",
+    "location": "屏東縣",
+    "spot": "教室窗戶",
+    "beforeImg": "images/gallery/case_10_before.webp",
+    "afterImg": "images/gallery/case_10_after.webp",
+    "afterLabel": "AFTER｜改造後",
+    "credit": "",
+    "quote": "「周邊自然環境極好，黃鸝、領角鴞、鳳頭蒼鷹、小綠鳩都曾出現，很感謝給予資源讓我們嘗試預防窗殺。」"
+  },
+  {
+    "id": "0501005E4",
+    "location": "台南市",
+    "spot": "3樓全透明落地窗",
+    "beforeImg": "images/gallery/case_11_before.webp",
+    "afterImg": "images/gallery/case_11_after.webp",
+    "afterLabel": "AFTER｜改造後",
+    "credit": "",
+    "quote": ""
+  },
+  {
+    "id": "0771111E4",
+    "location": "嘉義縣",
+    "spot": "辦公室外牆玻璃",
+    "beforeImg": "images/gallery/case_12_before.webp",
+    "afterImg": "images/gallery/case_12_after.webp",
+    "afterLabel": "AFTER｜改造後",
+    "credit": "",
+    "quote": "「窗貼可重複黏貼的材質、張貼後不影響玻璃透明度，都是很棒的設計！值得推廣。」"
+  }
+]
